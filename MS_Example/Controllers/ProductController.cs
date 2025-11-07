@@ -40,5 +40,4 @@ namespace MS_Example.Controllers
             return CreatedAtAction(nameof(GetProducts), new { id = createdProduct.Id }, createdProduct);
         }
     }
-
 }
