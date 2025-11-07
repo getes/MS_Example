@@ -25,7 +25,7 @@ namespace MS_Example.Controllers
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
         {
             var products = await _context.Products.ToListAsync();
-            return new ActionResult<IEnumerable<Product>>(_mapper.Map<List<Product>>(products));
+            return Ok(_mapper.Map<List<Product>>(products));
         }
 
         [HttpPost]
@@ -34,7 +34,10 @@ namespace MS_Example.Controllers
             var dbProduct = _mapper.Map<dBProduct>(product);
             _context.Products.Add(dbProduct);
             await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);
+
+            // Map back to Product to get the generated Id
+            var createdProduct = _mapper.Map<Product>(dbProduct);
+            return CreatedAtAction(nameof(GetProducts), new { id = createdProduct.Id }, createdProduct);
         }
     }
 

@@ -6,9 +6,9 @@ namespace MS_Example.Mapping
 {
     public class MappingProfile : Profile
     {
-   public MappingProfile()
+        public MappingProfile()
         {
-         CreateMap<Product, dBProduct>().ReverseMap();
+            CreateMap<Product, dBProduct>().ReverseMap();
         }
     }
 }

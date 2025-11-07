@@ -22,9 +22,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-  try
+    try
     {
-    var context = services.GetRequiredService<ProductDbContext>();
+        var context = services.GetRequiredService<ProductDbContext>();
         context.Database.EnsureCreated();
     }
     catch (Exception ex)
