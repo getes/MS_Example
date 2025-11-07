@@ -1,0 +1,6 @@
+@MS_Example_HostAddress = http://localhost:5271
+
+GET {{MS_Example_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
